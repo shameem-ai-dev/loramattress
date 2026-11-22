@@ -8157,11 +8157,8 @@
           quantity: 1,
           image: img
         };
-
-        try {
-          localStorage.setItem('lora_pending_checkout_v1', JSON.stringify(window.currentCheckoutOrder));
-          sessionStorage.setItem('lora_pending_checkout_v1', JSON.stringify(window.currentCheckoutOrder));
-        } catch (e) {}
+        // Buy Now = checkout exactly this selection (never the cart / default item)
+        window.__loraBuyNowOrder = Object.assign({}, window.currentCheckoutOrder);
 
         if (typeof window.openCheckoutModal === 'function') {
           window.openCheckoutModal();
@@ -9634,7 +9631,10 @@
       window.__loraGetCheckoutSubtotal = function () { return Number(currentCheckoutOrder && currentCheckoutOrder.price) || 0; };
       function openCheckoutModal() {
         try {
-          if (window.loraTrackCheckout) window.loraTrackCheckout(currentCartItems && currentCartItems.length ? currentCartItems : (currentCheckoutOrder ? [{ title: currentCheckoutOrder.productName, specs: currentCheckoutOrder.size, price: currentCheckoutOrder.price }] : []));
+          if (window.loraTrackCheckout) {
+            const bn = window.__loraBuyNowOrder;
+            window.loraTrackCheckout(bn ? [{ title: bn.productName, specs: bn.size, price: bn.price }] : (currentCartItems && currentCartItems.length ? currentCartItems : (currentCheckoutOrder ? [{ title: currentCheckoutOrder.productName, specs: currentCheckoutOrder.size, price: currentCheckoutOrder.price }] : [])));
+          }
           if (typeof closeCart === 'function') closeCart();
           if (formView) formView.style.display = 'block';
           if (confView) confView.style.display = 'none';
@@ -9645,7 +9645,20 @@
           let safeName = '01. LORA CLOUD 7™';
           let safeSpecs = 'King Size • 78" × 72" (6.5 × 6.0 ft) • 8-inch Luxury EuroTop';
 
-          if (currentCartItems && currentCartItems.length > 0) {
+          const buyNowOrder = window.__loraBuyNowOrder;
+          window.__loraBuyNowOrder = null;
+          if (buyNowOrder && buyNowOrder.productName && Number(buyNowOrder.price) > 0) {
+            safeName = buyNowOrder.productName;
+            safeSpecs = buyNowOrder.size || safeSpecs;
+            safePrice = Number(buyNowOrder.price);
+            itemsList = [{
+              id: 'buynow-' + Date.now(),
+              title: safeName,
+              specs: safeSpecs,
+              price: safePrice,
+              image: buyNowOrder.image || 'assets/comfort-plush.jpg'
+            }];
+          } else if (currentCartItems && currentCartItems.length > 0) {
             itemsList = currentCartItems.map(item => ({
               id: item.id || ('item-' + Math.random()),
               title: item.title || 'LORA Mattress',
@@ -9788,12 +9801,14 @@
       try {
         const urlParams = new URLSearchParams(window.location.search);
         const pendingRaw = localStorage.getItem('lora_pending_checkout_v1');
-        if (urlParams.get('checkout') === '1' || pendingRaw) {
+        try { localStorage.removeItem('lora_pending_checkout_v1'); sessionStorage.removeItem('lora_pending_checkout_v1'); } catch (e) {}
+        if (urlParams.get('checkout') === '1') {
           if (pendingRaw) {
             const parsed = JSON.parse(pendingRaw);
             currentCheckoutOrder = { ...currentCheckoutOrder, ...parsed };
-            localStorage.removeItem('lora_pending_checkout_v1');
+            window.__loraBuyNowOrder = parsed;
           }
+          try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
           setTimeout(() => {
             openCheckoutModal();
           }, 350);
@@ -12290,6 +12305,12 @@
       };
 
       window.handleMobileStickyBuy = function () {
+        // Inner product view open → buy exactly the selected size (same as its Buy Now button)
+        const innerSuiteEl = document.querySelector('#inner-product-suite');
+        if (innerSuiteEl && innerSuiteEl.classList.contains('active') && typeof window.handleInnerBuyNow === 'function') {
+          window.handleInnerBuyNow();
+          return;
+        }
         if (currentActiveMobileCard) {
           const buyBtn = currentActiveMobileCard.querySelector('.btn-checkout, [data-action="instant-checkout"]');
           if (buyBtn) {
@@ -12351,7 +12372,7 @@
 
 
   <!-- Offer Poster Storefront Engine -->
-  <script src="assets/offer-poster.js?v=20261120_v4" defer></script>
+  <script src="assets/offer-poster.js?v=20261122_v5" defer></script>
   <script src="assets/checkout-funnel.js?v=1" defer></script>
   <script src="assets/checkout-coupon.js?v=3" defer></script>
 

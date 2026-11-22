@@ -4115,7 +4115,7 @@
           pdpLastAddFingerprint = fingerprint;
 
           try {
-            localStorage.setItem('lora_pending_checkout_v1', JSON.stringify(payload));
+            // Add to Bag must NOT trigger checkout on the next page load (no pending-checkout write here)
             // Also append into cart items
             let cart = [];
             const stored = localStorage.getItem('lora_cart_items_v1');

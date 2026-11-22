@@ -221,7 +221,11 @@
     if (imgEl && s.posterImage) {
       imgEl.src = s.posterImage;
       var frameEl = imgEl.closest('.lora-offer-poster-frame');
-      if (frameEl) frameEl.style.setProperty('--lop-poster-bg', 'url("' + String(s.posterImage).replace(/"/g, '%22') + '")');
+      if (frameEl) {
+        var bgSrc = String(s.posterImage);
+        if (!/^(https?:|data:|\/)/i.test(bgSrc)) bgSrc = '/' + bgSrc;
+        frameEl.style.setProperty('--lop-poster-bg', 'url("' + bgSrc.replace(/"/g, '%22') + '")');
+      }
       imgEl.alt = s.headline || 'LORA Mattress Offer Poster';
     }
     if (ctaEl) {
