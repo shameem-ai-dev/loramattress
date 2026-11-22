@@ -6,6 +6,8 @@
   function token() { return localStorage.getItem('lora_admin_token') || ''; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var coupons = [];
+  var enabled = true;
+  var toggleEl;
   var tbody, addBtn, statusEl;
 
   function api(method, body) {
@@ -57,13 +59,25 @@
     });
   }
 
+  function syncToggle() {
+    if (!toggleEl) return;
+    toggleEl.checked = enabled;
+    var st = document.getElementById('coupon-master-state');
+    if (st) {
+      st.textContent = enabled ? 'ON' : 'OFF';
+      st.style.background = enabled ? 'rgba(5,150,105,0.2)' : 'rgba(248,113,113,0.2)';
+      st.style.color = enabled ? '#34D399' : '#F87171';
+    }
+    if (tbody) tbody.style.opacity = enabled ? '' : '0.5';
+  }
+
   function saveAll() {
     readForm();
     var bad = coupons.find(function (c) { return !c.code || !(c.value > 0); });
     if (bad) { status('Every coupon needs a code and a discount value.', false); return; }
     status('Saving…');
-    api('POST', { coupons: coupons }).then(function (d) {
-      coupons = d.coupons; render();
+    api('POST', { enabled: enabled, coupons: coupons }).then(function (d) {
+      coupons = d.coupons; enabled = d.enabled !== false; syncToggle(); render();
       status(d.persisted === false ? 'Saved (memory only — server disk not writable)' : '✓ Coupons saved — live on checkout now', d.persisted !== false);
     }).catch(function (e) { status('Save failed: ' + e.message, false); });
   }
@@ -85,10 +99,24 @@
     header.insertBefore(actions, addBtn);
     actions.appendChild(addBtn); actions.appendChild(saveBtn); actions.appendChild(statusEl);
 
+    // Master ON/OFF for the whole coupon box in checkout
+    var sw = document.createElement('div');
+    sw.style.cssText = 'display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;background:rgba(10,15,29,0.6);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:0.75rem 1rem;margin:0.5rem 0 0.5rem;';
+    sw.innerHTML = '<label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;font-weight:800;font-size:0.88rem;color:#E2E8F0;">' +
+      '<input type="checkbox" id="coupon-master-toggle" style="width:20px;height:20px;accent-color:#059669;"> Coupon section in checkout</label>' +
+      '<span id="coupon-master-state" style="font-size:0.75rem;font-weight:800;padding:0.2rem 0.6rem;border-radius:999px;"></span>' +
+      '<span style="font-size:0.74rem;color:#94A3B8;">When OFF, customers see no coupon box and no code can be used.</span>';
+    header.parentNode.insertBefore(sw, header.nextSibling);
+    toggleEl = sw.querySelector('#coupon-master-toggle');
+    toggleEl.addEventListener('change', function () {
+      enabled = toggleEl.checked; syncToggle();
+      saveAll();
+    });
+
     var note = document.createElement('p');
     note.style.cssText = 'font-size:0.74rem;color:#94A3B8;margin:0.25rem 0 0.75rem;';
-    note.innerHTML = 'Customers enter these in checkout. Coupons ticked <b>Show in checkout</b> appear as one-tap chips, and the best eligible one is applied automatically. The code in the Offer Poster should exist here too.';
-    header.parentNode.insertBefore(note, header.nextSibling);
+    note.innerHTML = 'Customers enter these in checkout. Coupons ticked <b>Show in checkout</b> appear as one-tap chips (customers tap or type to apply — nothing is applied automatically). The code in the Offer Poster should exist here too.';
+    sw.parentNode.insertBefore(note, sw.nextSibling);
 
     addBtn.addEventListener('click', function () {
       readForm();
@@ -108,7 +136,7 @@
     });
 
     tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#94A3B8;font-size:0.8rem;padding:1rem;">Loading coupons…</td></tr>';
-    api('GET').then(function (d) { coupons = d.coupons || []; render(); })
+    api('GET').then(function (d) { coupons = d.coupons || []; enabled = d.enabled !== false; syncToggle(); render(); })
       .catch(function (e) { status('Could not load coupons: ' + e.message, false); coupons = []; render(); });
   }
 

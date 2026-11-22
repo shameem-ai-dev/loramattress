@@ -2,8 +2,7 @@
    LORA — Checkout coupon box
    - Shows inside checkout, right under the order summary.
    - Lists "show at checkout" coupons as one-tap chips ("Tap to apply").
-   - Auto-applies the coupon the shopper claimed from the offer poster, or the
-     best eligible public coupon, so nobody pays more than they need to.
+   - No auto-apply: a coupon is used only when the shopper types it or taps a chip.
    - Recomputes when the bag total changes; the server re-validates the code
      again at the moment the order is placed (window.loraCouponRevalidate).
    ========================================================= */
@@ -15,6 +14,7 @@
   var CLAIM_KEY = 'lora_claimed_coupon_v1';
   var REMOVED_KEY = 'lora_coupon_removed_v1';
   var publicCoupons = [];
+  var couponsEnabled = true;
   var applied = null;      // { code, discount, finalAmount }
   var lastSubtotal = 0;
   var box = null;
@@ -46,7 +46,7 @@
 
   // Called by the checkout submit handler right before creating the order/payment.
   window.loraCouponRevalidate = function (amount) {
-    if (!applied) return Promise.resolve(null);
+    if (!applied || !couponsEnabled) return Promise.resolve(null);
     return validate(applied.code, amount).then(function (r) {
       if (!r || !r.valid) { setApplied(null, r && r.message); return null; }
       return r;
@@ -164,7 +164,8 @@
 
   // Auto-apply: claimed poster code first, else best eligible public coupon.
   function autoApply() {
-    if (applied) return;
+    return; // Auto-apply disabled: customers must enter or tap a coupon themselves.
+    if (applied || !couponsEnabled) return;
     var removed = '';
     try { removed = sessionStorage.getItem(REMOVED_KEY) || ''; } catch (e) {}
     var amt = subtotal();
@@ -182,7 +183,12 @@
 
   function loadCoupons() {
     return fetch('/api/coupons', { cache: 'no-store' }).then(function (r) { return r.json(); })
-      .then(function (d) { publicCoupons = (d && d.coupons) || []; })
+      .then(function (d) {
+        couponsEnabled = !(d && d.enabled === false);
+        publicCoupons = couponsEnabled ? ((d && d.coupons) || []) : [];
+        if (box) box.style.display = couponsEnabled ? '' : 'none';
+        if (!couponsEnabled && applied) setApplied(null);
+      })
       .catch(function () { publicCoupons = []; });
   }
 

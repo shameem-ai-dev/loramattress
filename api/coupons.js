@@ -21,7 +21,7 @@ function load() {
       if (Array.isArray(d.coupons)) { memory = d; return memory; }
     }
   } catch (e) { console.warn('[COUPONS] read warning:', e.message); }
-  memory = { coupons: DEFAULTS.map(c => ({ ...c })), redeemed: {} };
+  memory = { enabled: true, coupons: DEFAULTS.map(c => ({ ...c })), redeemed: {} };
   return memory;
 }
 function save(d) {
@@ -83,12 +83,15 @@ module.exports = async function handler(req, res) {
   const d = load();
 
   if (req.method === 'GET' && !sub) {
-    if (isAdmin()) return res.status(200).json({ success: true, coupons: d.coupons });
+    const enabled = d.enabled !== false;
+    if (isAdmin()) return res.status(200).json({ success: true, enabled, coupons: d.coupons });
+    if (!enabled) return res.status(200).json({ success: true, enabled: false, coupons: [] });
     const list = d.coupons.filter(c => c.active && c.showAtCheckout && !expired(c) && !(c.usageLimit && c.usedCount >= c.usageLimit)).map(publicView);
-    return res.status(200).json({ success: true, coupons: list });
+    return res.status(200).json({ success: true, enabled: true, coupons: list });
   }
 
   if (req.method === 'POST' && sub === 'validate') {
+    if (d.enabled === false) return res.status(200).json({ success: true, valid: false, message: 'Coupon codes are not available right now.' });
     const code = normCode(body.code);
     const c = d.coupons.find(x => x.code === code);
     return res.status(200).json({ success: true, ...evaluate(c, body.amount) });
@@ -111,11 +114,12 @@ module.exports = async function handler(req, res) {
   if (req.method === 'POST' && !sub) {
     if (!isAdmin()) return res.status(401).json({ success: false, message: 'Unauthorized: admin login required.' });
     const list = Array.isArray(body.coupons) ? body.coupons.map(clean).filter(c => c.code && c.value > 0) : null;
+    const enabledFlag = body.enabled === undefined ? d.enabled !== false : body.enabled !== false;
     if (!list) return res.status(400).json({ success: false, message: 'coupons array required' });
     const seen = new Set();
     const unique = list.filter(c => !seen.has(c.code) && seen.add(c.code));
-    const saved = save({ coupons: unique, redeemed: d.redeemed || {} });
-    return res.status(200).json({ success: true, persisted: saved, coupons: unique });
+    const saved = save({ enabled: enabledFlag, coupons: unique, redeemed: d.redeemed || {} });
+    return res.status(200).json({ success: true, persisted: saved, enabled: enabledFlag, coupons: unique });
   }
 
   return res.status(404).json({ success: false, message: 'Not found' });

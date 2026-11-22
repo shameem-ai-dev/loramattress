@@ -7307,7 +7307,7 @@
       let activeCotType = "queen";
       let activeInchId = "78x60";
       let activeThickness = 8;
-      let appliedCoupon = "LORA10";
+      let appliedCoupon = "";
       let customLenInches = 78;
       let customWidInches = 60;
 
@@ -7639,13 +7639,9 @@
           }
         }
 
-        // Apply coupon code
-        let couponDiscount = 0;
-        if (appliedCoupon && appliedCoupon.trim().toUpperCase() === (offer.couponCode || 'LORA10').trim().toUpperCase()) {
-          const cPct = parseFloat(offer.couponPct) || 10;
-          couponDiscount = Math.round(finalPrice * (cPct / 100));
-          finalPrice = finalPrice - couponDiscount;
-        }
+        // Coupons are NOT applied to the product price any more. The admin Selling Price is
+        // shown exactly; coupon codes are applied once, in checkout (assets/checkout-coupon.js).
+        const couponDiscount = 0;
 
         const adminMrp = (window.LoraVariants && LoraVariants.comboMrp) ? LoraVariants.comboMrp(data, combKey) : null;
         const mrp = adminMrp || Math.round(rawPrice * 1.65);
@@ -12357,7 +12353,7 @@
   <!-- Offer Poster Storefront Engine -->
   <script src="assets/offer-poster.js?v=20261120_v4" defer></script>
   <script src="assets/checkout-funnel.js?v=1" defer></script>
-  <script src="assets/checkout-coupon.js?v=1" defer></script>
+  <script src="assets/checkout-coupon.js?v=3" defer></script>
 
   <!-- Offer Ribbon (3D Rotating Moving Belt) -->
   <script src="assets/offer-ribbon.js"></script>
