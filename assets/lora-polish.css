@@ -1388,10 +1388,10 @@ del.price-original-mrp,
    ========================================================= */
 
 /* Headings on light surfaces (excluding dark hero section & dark footer) */
-body h1:not(.site-footer *):not(.lf *):not(.lf-title):not(#the-hero *),
-body h2:not(.site-footer *):not(.lf *):not(#the-hero *),
-body h3:not(.site-footer *):not(.lf *):not(#the-hero *),
-body h4:not(.site-footer *):not(.lf *):not(#the-hero *),
+body h1:not(.site-footer *):not(.lf *):not(.lrh *):not(.lf-title):not(#the-hero *),
+body h2:not(.site-footer *):not(.lf *):not(.lrh *):not(#the-hero *),
+body h3:not(.site-footer *):not(.lf *):not(.lrh *):not(#the-hero *),
+body h4:not(.site-footer *):not(.lf *):not(.lrh *):not(#the-hero *),
 body .section-title,
 body .comfort-title {
   color: #1C1917 !important;

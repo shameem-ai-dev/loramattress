@@ -6,7 +6,7 @@
   <link rel="icon" type="image/png" href="/assets/lora-logo.png">
   <link rel="apple-touch-icon" href="/assets/lora-logo.png">
   <title>LORA — Mattresses to Make You Sleep • Luxury Sleep-Tech</title>
-  <meta name="description" content="LORA Mattress — Precision-engineered 7-Zone orthopedic, hybrid, and natural latex mattresses. Direct from factory with up to 15 years warranty. 5,00,000+ deep sleepers across India.">
+  <meta name="description" content="LORA Mattress — Precision-engineered 7-Zone orthopedic, hybrid, and natural latex mattresses. Direct from factory with up to 15 years warranty. 25,000+ deep sleepers across India.">
 
   <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,7 @@
   <script src="assets/lora-variants.js?v=20261120_v2"></script>
   <link rel="stylesheet" href="assets/base.css?v=20261110_v3">
   <link rel="stylesheet" href="assets/lumi.css?v=20261030_v8">
-  <link rel="stylesheet" href="assets/lora-float.css?v=20261030_v8">
+  <link rel="stylesheet" href="assets/lora-rain-hero.css?v=8">
   <link rel="stylesheet" href="assets/offer-poster.css?v=20261120_v4">
     <!-- Razorpay Checkout Gateway SDK -->
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
@@ -1715,84 +1715,75 @@
 
 
 <!-- =========================================================
-     LORA — FLOATING MATTRESS HERO
-     Silk-wave night scene, CSS-3D mattress that explodes into its six layers on scroll
+     LORA — "UNDISTURBED SLEEP" CINEMATIC HERO
+     Warm bedroom, rainy city window (desktop 16:9 / mobile 9:16) + push-in, rain on the glass.
+     Short ~6 s intro sequence, then holds. Styles: assets/lora-rain-hero.css
      ========================================================= -->
-<section class="lf" id="lora-float" aria-label="Meet the LORA mattress">
-  <div class="lf-sticky">
-    <div class="lf-bg" aria-hidden="true">
-      <img src="assets/lora-float-bg.jpg" alt="" fetchpriority="high" decoding="async">
+<section class="lrh" id="lora-float" aria-label="LORA — Undisturbed Sleep">
+  <div class="lrh-scene" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 768px)" srcset="assets/hero-rain-mobile.jpg?v=2">
+      <img src="assets/hero-rain-desktop.jpg?v=2" alt="" fetchpriority="high" decoding="async">
+    </picture>
+  </div>
+  <div class="lrh-glow" aria-hidden="true"></div>
+  <div class="lrh-storm" aria-hidden="true">
+    <div class="lrh-lightning"></div>
+    <div class="lrh-wind-mist"></div>
+    <div class="lrh-city-twinkle">
+      <span></span><span></span><span></span><span></span><span></span>
     </div>
-    <canvas class="lf-lines" aria-hidden="true"></canvas>
-    <div class="lf-shade" aria-hidden="true"></div>
+  </div>
+  <canvas class="lrh-rain" aria-hidden="true"></canvas>
+  <div class="lrh-shade" aria-hidden="true"></div>
 
-    <div class="lf-stage" aria-hidden="true">
-      <div class="lf-glow"></div>
-      <div class="lf-ground">
-        <div class="lf-shadow"></div>
-        <div class="lf-ring"></div>
-        <div class="lf-ring"></div>
-        <div class="lf-ring"></div>
-      </div>
-      <div class="lf-enter">
-        <div class="lf-float">
-          <div class="lf-mt">
-            <div class="lf-slab lf-base"></div>
-            <div class="lf-slab lf-springs lf-shelled"></div>
-            <div class="lf-slab lf-gel lf-shelled"></div>
-            <div class="lf-slab lf-latex lf-shelled"></div>
-            <div class="lf-slab lf-comfort lf-shelled"></div>
-            <div class="lf-slab lf-quilt"></div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div class="lrh-copy">
+    <span class="lrh-brand lrh-seq" style="--d:.05s">LORA Mattresses</span>
+    <h1 class="lrh-title">
+      <span class="w lrh-seq" style="--d:.2s">Undisturbed</span>
+      <strong class="w lrh-seq" style="--d:.4s">Sleep</strong>
+    </h1>
+    <p class="lrh-sub lrh-seq" style="--d:.65s">Your calm, even in a busy world.</p>
 
-    <div class="lf-tags" aria-label="What's inside a LORA mattress">
-      <span class="lf-tag"><i>01</i><span class="l">Cloud-soft quilted top</span><span class="s">Quilted top</span></span>
-      <span class="lf-tag"><i>02</i><span class="l">Breathable comfort foam</span><span class="s">Comfort foam</span></span>
-      <span class="lf-tag"><i>03</i><span class="l">Natural latex bounce</span><span class="s">Natural latex</span></span>
-      <span class="lf-tag"><i>04</i><span class="l">Cool-gel memory foam</span><span class="s">Cool-gel foam</span></span>
-      <span class="lf-tag"><i>05</i><span class="l">7-zone pocket springs</span><span class="s">Pocket springs</span></span>
-      <span class="lf-tag"><i>06</i><span class="l">Rock-solid support base</span><span class="s">Support base</span></span>
-    </div>
 
-    <div class="lf-copy">
-      <span class="lf-eyebrow">The LORA mattress</span>
-      <h1 class="lf-title">Sleep,<br><em>beautifully layered</em></h1>
-      <p class="lf-sub">Six layers. One deep, unbroken night.</p>
-      <div class="lf-actions">
-        <a class="lf-btn" href="#the-collection">Shop mattresses</a>
-        <a class="lf-link" href="#sleep-quiz">Find my match
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
+    <ul class="lrh-feats" aria-label="Why LORA">
+      <li class="lrh-seq" style="--d:.9s">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 16.5a6.5 6.5 0 0 1 0-9M16.5 7.5a6.5 6.5 0 0 1 0 9M4.5 19.5a10.5 10.5 0 0 1 0-15M19.5 4.5a10.5 10.5 0 0 1 0 15"/></svg>
+        <span>Motion<br>Isolation</span>
+      </li>
+      <li class="lrh-seq" style="--d:1.02s">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 4.5 9-4.5"/></svg>
+        <span>6-Layer<br>Comfort</span>
+      </li>
+      <li class="lrh-seq" style="--d:1.14s">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M9 5h6M8.5 9h7M8.5 13h7M9 17h6"/></svg>
+        <span>Orthopedic<br>Support</span>
+      </li>
+      <li class="lrh-seq" style="--d:1.26s">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg>
+        <span>Breathable<br>&amp; Cool</span>
+      </li>
+    </ul>
+    <div class="lrh-actions lrh-seq" style="--d:1.45s">
+      <a class="lrh-btn" href="#the-collection">Shop mattresses</a>
+      <a class="lrh-link" href="#sleep-quiz">Find my match
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
     </div>
+  </div>
 
-    <div class="lf-inside" aria-hidden="true">
-      <span>What&rsquo;s inside</span>
-      <strong>Six layers. Zero shortcuts.</strong>
-    </div>
-
-    <div class="lf-outro">
-      <p>Every layer, <em>one deep sleep.</em></p>
-      <a class="lf-btn" href="#the-collection" tabindex="-1">Shop mattresses</a>
-    </div>
-
-    <div class="lf-rail">
-      <div class="lf-trust">
-        <span><strong>5,00,000+</strong> sleepers</span>
-        <span>Up to <strong>15-year</strong> warranty</span>
-        <span><strong>Orthopedic</strong> support</span>
-        <span><strong>Free</strong> flat delivery</span>
-        <span>Made with <strong>precision</strong></span>
-      </div>
-      <span class="lf-hint"><b></b>Scroll to look inside</span>
-    </div>
+  <div class="lrh-bottom">
+    <div class="lrh-rail lrh-seq" style="--d:1.65s">
+    <span><strong>25,000+</strong> sleepers</span>
+    <span>Up to <strong>15-year</strong> warranty</span>
+    <span><strong>Free</strong> flat delivery</span>
+    <span><strong>Direct</strong> from factory</span>
+    <span>Made with <strong>precision</strong></span>
+  </div>
   </div>
 </section>
 
-<script src="assets/lora-float.js?v=12" defer></script>
+<script src="assets/lora-rain-hero.js?v=7" defer></script>
 <script src="assets/lora-polish.js?v=1" defer></script>
 
   <!-- =========================================================
@@ -1895,7 +1886,7 @@
             </svg>
           </div>
           <div>
-            <div class="proof-title">5,00,000+ Sleepers</div>
+            <div class="proof-title">25,000+ Sleepers</div>
             <div class="proof-subtext">Restored nights across India</div>
           </div>
         </div>
@@ -3481,7 +3472,7 @@
               <div class="layers-visual-list">
                 <div class="layer-bar-item"><span class="layer-bar-num">1</span> Silk-Touch Quilted Pillowtop Fabric</div>
                 <div class="layer-bar-item"><span class="layer-bar-num">2</span> High-Density Cushioning Transition Layer</div>
-                <div class="layer-bar-item"><span class="layer-bar-num">3</span> 1,200+ Individually Calibrated Pocket Springs</div>
+                <div class="layer-bar-item"><span class="layer-bar-num">3</span> 25,000+ Individually Calibrated Pocket Springs</div>
                 <div class="layer-bar-item"><span class="layer-bar-num">4</span> EdgeGuard Reinforced Boundary Support</div>
               </div>
             </div>

@@ -1910,7 +1910,7 @@
               <span class="pdp-model-tag" id="pdp-tag">01 / CLOUD SERIES</span>
               <div class="pdp-trust-rating-strip" style="margin: 0;">
                 <span style="color: #F59E0B; font-weight: 800; display: inline-flex; align-items: center; gap: 0.25rem;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.9</span>
-                <span>(5,00,000+ Sleepers)</span>
+                <span id="pdp-sleeper-count">(2,150+ Sleepers)</span>
                 <span>•</span>
                 <span style="color: #10B981; font-weight: 700;">Direct from Factory</span>
               </div>
@@ -3207,6 +3207,14 @@
       // Update Header & Tags
       const titleEl = document.querySelector('#pdp-title');
       if (titleEl) titleEl.textContent = data.name;
+      const sleeperEl = document.querySelector('#pdp-sleeper-count');
+      if (sleeperEl) {
+        const SLEEPER_COUNTS = {
+          '01': '2,150+', '02': '2,480+', '03': '2,850+', '04': '3,200+',
+          '05': '3,650+', '06': '4,100+', '07': '4,750+', '08': '5,400+'
+        };
+        sleeperEl.textContent = `(${SLEEPER_COUNTS[modelKey] || '2,150+'} Sleepers)`;
+      }
       const tagEl = document.querySelector('#pdp-tag');
       if (tagEl) tagEl.textContent = data.tag;
       const taglineEl = document.querySelector('#pdp-tagline');
