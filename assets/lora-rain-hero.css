@@ -107,10 +107,7 @@
   45% { opacity: .95; transform: scale(1.25); }
   70% { opacity: .35; transform: scale(.95); }
 }
-@keyframes lrhMist {
-  0% { transform: translateX(-6%) translateY(0); opacity: .65; }
-  100% { transform: translateX(6%) translateY(2%); opacity: 1; }
-}
+
 
 /* readability: deepen the window side + bottom */
 .lrh-shade {
