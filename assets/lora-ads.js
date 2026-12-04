@@ -113,6 +113,10 @@
       t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
     }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     /* eslint-enable */
+    // Turn OFF Meta "automatic events": otherwise the pixel guesses events from button
+    // text ("Buy Now", "Place Order", "Checkout") and can log fake Purchase / checkout
+    // events. Only the events this file sends explicitly are reported.
+    window.fbq('set', 'autoConfig', false, id);
     window.fbq('init', id, pixelMatching(customerData()));
     pixelReady = true;
   }
