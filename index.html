@@ -11618,6 +11618,15 @@
         }
       }
 
+      // Inline checkout OTP (step 2 of the checkout): finish login without leaving checkout.
+      window.loraCompleteCheckoutOtp = function (data, phone) {
+        if (data && data.sessionToken) setCustomerSession(data.sessionToken, data.phone, data.sessionExpiresAt);
+        window._checkoutTempName = document.querySelector('#chk-customer-name')?.value || window._checkoutTempName || '';
+        try { saveCheckoutDraft(); } catch (e) {}
+        activeOtpSession = { identifier: phone, channel: 'sms', cooldown: 30, expiresInMinutes: 5 };
+        window._reopenCheckoutAfterLogin = true;   // completeCustomerLogin → re-renders checkout + auto-fills saved address
+        completeCustomerLogin(String((data && data.phone) || phone));
+      };
       window.handleVerifyCustomerOtp = handleVerifyCustomerOtp;
       window._loraHandleVerifyOtp = handleVerifyCustomerOtp;
 
@@ -12401,6 +12410,7 @@
   <!-- Offer Poster Storefront Engine -->
   <script src="assets/offer-poster.js?v=20261122_v5" defer></script>
   <script src="assets/checkout-funnel.js?v=1" defer></script>
+  <script src="assets/checkout-steps.js?v=1" defer></script>
   <script src="assets/checkout-coupon.js?v=3" defer></script>
 
   <!-- Offer Ribbon (3D Rotating Moving Belt) -->
